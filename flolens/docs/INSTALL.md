@@ -1,7 +1,7 @@
 # Installing FloLens
 
 ## Requirements
-- WordPress 6.0 or newer, PHP 7.4 or newer (only some combinations have been run; the verified and untested lists are in `docs/AUDIT.md` in the [project repository](https://github.com/Flo-Crafter/UserFlo-Free/blob/main/docs/AUDIT.md)), MySQL 5.7+/MariaDB 10.3+ (InnoDB, utf8mb4). The PHP `mbstring` extension is optional: without it FloLens shortens text with a UTF-8 safe fallback.
+- WordPress 6.0 or newer, PHP 7.4 or newer (only some combinations have been run; the verified and untested lists are in `docs/AUDIT.md` in the [project repository](https://github.com/Flo-Crafter/FloLens/blob/main/docs/AUDIT.md)), MySQL 5.7+/MariaDB 10.3+ (InnoDB, utf8mb4). The PHP `mbstring` extension is optional: without it FloLens shortens text with a UTF-8 safe fallback.
 - The PHP `sodium` and `openssl` extensions are needed only for the optional GA4 integration (both ship with PHP 7.2+/7.4+ by default).
 - WP-Cron should run (real cron recommended on busy sites) for retention cleanup, export housekeeping and integration syncs.
 

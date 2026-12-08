@@ -31,7 +31,7 @@ final class HelpTab {
 		echo '<div class="uf-about-head"><img src="' . esc_url( \UserFlo\Brand::icon_url() ) . '" width="56" height="56" alt=""><div><h3>FloLens <small>' . esc_html( USERFLO_VERSION ) . '</small></h3><p>' . esc_html__( 'Self-hosted visitor intelligence for WordPress: sessions, journeys, logged-in and anonymous visitors, heatmaps, maps and reports, stored on your own server.', 'flolens' ) . '</p></div></div>';
 		echo '<table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row">' . esc_html__( 'Licence', 'flolens' ) . '</th><td>GPL-2.0-or-later <button type="button" class="button" data-guide="license">' . esc_html__( 'Read the licence', 'flolens' ) . '</button></td></tr>';
-		echo '<tr><th scope="row">' . esc_html__( 'Source code and issues', 'flolens' ) . '</th><td><a href="https://github.com/Flo-Crafter/UserFlo-Free" target="_blank" rel="noopener noreferrer">github.com/Flo-Crafter/UserFlo-Free</a></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Source code and issues', 'flolens' ) . '</th><td><a href="https://github.com/Flo-Crafter/FloLens" target="_blank" rel="noopener noreferrer">github.com/Flo-Crafter/FloLens</a></td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Change log', 'flolens' ) . '</th><td><button type="button" class="button" data-guide="changelog">' . esc_html__( 'Open the change log', 'flolens' ) . '</button></td></tr>';
 		echo '<tr><th scope="row">' . esc_html__( 'Credits', 'flolens' ) . '</th><td><ul class="uf-int-limits">';
 		echo '<li>' . wp_kses_post( __( 'IP geolocation data by <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">DB-IP.com</a> (CC BY 4.0) when the free database is used.', 'flolens' ) ) . '</li>';

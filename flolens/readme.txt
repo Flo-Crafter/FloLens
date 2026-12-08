@@ -82,7 +82,7 @@ FloLens stores analytics data in your WordPress database. See the FAQ above and 
 
 == Source code ==
 
-The admin screens (`assets/admin/app.js`) and the front-end tracker (`assets/js/tracker.min.js`) are compiled or minified. The human-readable source is public: the admin interface (TypeScript/React) is in the `admin-ui/` folder at https://github.com/Flo-Crafter/UserFlo-Free and is built with `npm run build`; the tracker source is `assets/js/tracker.js`, minified with `bin/build-js.sh`.
+The admin screens (`assets/admin/app.js`) and the front-end tracker (`assets/js/tracker.min.js`) are compiled or minified. The human-readable source is public: the admin interface (TypeScript/React) is in the `admin-ui/` folder at https://github.com/Flo-Crafter/FloLens and is built with `npm run build`; the tracker source is `assets/js/tracker.js`, minified with `bin/build-js.sh`.
 
 == Third-party data and licences ==
 
@@ -128,7 +128,7 @@ The admin screens (`assets/admin/app.js`) and the front-end tracker (`assets/js/
 * Added: Visitors table: the country's flag beside the location, with a text alternative for screen readers. The flags are a local file shipped with UserFlo: no outside requests and nothing new is collected.
 
 = 0.43.4 =
-* Changed: the source-code links point to the renamed repository github.com/Flo-Crafter/UserFlo.
+* Changed: the source-code links point to the renamed repository github.com/Flo-Crafter/FloLens.
 
 = 0.43.3 =
 * Fixed: in the dark theme the tiles in "Humans, AI crawlers and bots" stayed white with unreadable text; they now follow the theme.

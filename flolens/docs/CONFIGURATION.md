@@ -51,4 +51,4 @@ FloLens.onConsent(function () { /* runs once consent is granted */ });
 ```
 
 ## REST API
-Public: `POST /wp-json/userflo/v1/collect`. The signed-in user's own table layout: `POST` or `DELETE /wp-json/userflo/v1/table-prefs/visitors` (`order`, `hidden`). Everything else requires the analytics capability (integration management and "delete all" require administrators). See §9 of `docs/ARCHITECTURE.md` in the [project repository](https://github.com/Flo-Crafter/UserFlo-Free/blob/main/docs/ARCHITECTURE.md).
+Public: `POST /wp-json/userflo/v1/collect`. The signed-in user's own table layout: `POST` or `DELETE /wp-json/userflo/v1/table-prefs/visitors` (`order`, `hidden`). Everything else requires the analytics capability (integration management and "delete all" require administrators). See §9 of `docs/ARCHITECTURE.md` in the [project repository](https://github.com/Flo-Crafter/FloLens/blob/main/docs/ARCHITECTURE.md).
