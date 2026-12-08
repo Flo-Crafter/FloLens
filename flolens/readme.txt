@@ -35,7 +35,7 @@ FloLens is under active development and is versioned 0.x until the first stable 
 
 == Installation ==
 
-1. Upload the `userflo` folder to `/wp-content/plugins/` (or install the zip via Plugins > Add New > Upload).
+1. Upload the `flolens` folder to `/wp-content/plugins/` (or install the zip via Plugins > Add New > Upload).
 2. Activate the plugin.
 3. Open FloLens > Settings to review the privacy options, then browse your site and watch FloLens > Overview.
 
