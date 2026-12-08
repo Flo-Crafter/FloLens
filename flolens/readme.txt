@@ -4,7 +4,7 @@ Tags: analytics, visitor tracking, user journey, sessions, privacy
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.47.0
+Stable tag: 0.47.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,10 @@ The admin screens (`assets/admin/app.js`) and the front-end tracker (`assets/js/
 * The national flags (`assets/flags/flags.svg`) are from country-flag-icons by catamphetamine (MIT, licence in `assets/flags/LICENSE.txt`).
 
 == Changelog ==
+
+= 0.47.1 =
+* Changed: city-level geolocation and choosing the scroll-depth steps are now part of FloLens Pro and their code is no longer in this plugin. FloLens records the country and the standard scroll steps (25, 50, 75 and 100 %). Nothing stored is deleted; existing city data is kept for Pro.
+* Changed: the plugin's source-code links point to github.com/Flo-Crafter/FloLens. Tested up to WordPress 7.2.
 
 = 0.47.0 =
 * Changed: the plugin is now called FloLens – Visitor Journeys & Analytics (it was UserFlo). Plugin folder, slug and text domain are `flolens`. Your settings and data are untouched: the internal option, table and hook names keep their old `userflo` prefix.

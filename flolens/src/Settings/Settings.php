@@ -39,7 +39,6 @@ final class Settings {
 			'bar_activity'         => true, // The latest visits and interactions in the toolbar menu.
 			'history_bar'          => true, // The History menu in the WordPress toolbar for administrators (needs the Live module).
 			'inactivity_minutes'   => 30,
-			'scroll_thresholds'    => '25,50,75,100',
 			'track_clicks'         => true,
 			'include_selectors'    => '',
 			'exclude_selectors'    => '',
@@ -49,7 +48,7 @@ final class Settings {
 			'short_event_days'     => 0, // Days to keep clicks and scroll events; 0 = as long as everything else (the main period). Their daily counts are kept in the summaries either way.
 			'heatmaps_enabled'     => false,
 			'brand_logo_id'        => 0,
-			'geo_mode'             => 'off', // off | country | city.
+			'geo_mode'             => 'off', // off | country (an add-on can offer more).
 			'geo_source'           => 'dbip', // dbip (downloaded) | custom (path to an .mmdb file).
 			'geo_custom_path'      => '',
 			'geo_auto_update'      => true,
@@ -149,10 +148,9 @@ final class Settings {
 		if ( ! \UserFlo\Edition::can( 'branding' ) ) {
 			$out['brand_logo_id'] = isset( $stored['brand_logo_id'] ) ? absint( $stored['brand_logo_id'] ) : 0; // Branding is Pro: a saved logo is kept as it was.
 		}
-		$out['geo_mode']        = self::choice( $input, 'geo_mode', array( 'off', 'country', 'city' ), $d['geo_mode'] );
-		if ( 'city' === $out['geo_mode'] && ! \UserFlo\Edition::can( 'map_city' ) ) {
-			// City level is Pro: an existing city setting is kept (its data is reused after an upgrade); nobody can newly choose it in Lite.
-			$out['geo_mode'] = ( isset( $stored['geo_mode'] ) && 'city' === $stored['geo_mode'] ) ? 'city' : 'country';
+		$out['geo_mode']        = self::choice( $input, 'geo_mode', \UserFlo\Geo\Locator::modes(), $d['geo_mode'] );
+		if ( isset( $input['geo_mode'], $stored['geo_mode'] ) && $input['geo_mode'] === $stored['geo_mode'] && ! in_array( $input['geo_mode'], \UserFlo\Geo\Locator::modes(), true ) ) {
+			$out['geo_mode'] = (string) $stored['geo_mode']; // A mode an add-on provided earlier is kept as it was while that add-on is not active.
 		}
 		$out['geo_source']      = self::choice( $input, 'geo_source', array( 'dbip', 'custom' ), $d['geo_source'] );
 		$out['geo_custom_path'] = isset( $input['geo_custom_path'] ) ? sanitize_text_field( (string) $input['geo_custom_path'] ) : '';
@@ -181,19 +179,6 @@ final class Settings {
 			$out['heatmaps_enabled'] = ! empty( $stored['heatmaps_enabled'] );
 		}
 
-		$th = array();
-		foreach ( explode( ',', isset( $input['scroll_thresholds'] ) ? (string) $input['scroll_thresholds'] : '' ) as $n ) {
-			$n = (int) trim( $n );
-			if ( $n >= 1 && $n <= 100 ) {
-				$th[ $n ] = $n;
-			}
-		}
-		ksort( $th );
-		$out['scroll_thresholds'] = $th ? implode( ',', array_slice( $th, 0, 10 ) ) : $d['scroll_thresholds'];
-		if ( ! \UserFlo\Edition::can( 'advanced_tracking' ) ) {
-			// Choosing the scroll-depth steps is Pro. Lite records the saved steps (25, 50, 75, 100 unless set earlier) and never changes them.
-			$out['scroll_thresholds'] = isset( $stored['scroll_thresholds'] ) ? (string) $stored['scroll_thresholds'] : $d['scroll_thresholds'];
-		}
 
 		$ext = array();
 		foreach ( explode( ',', isset( $input['download_extensions'] ) ? strtolower( (string) $input['download_extensions'] ) : '' ) as $e ) {

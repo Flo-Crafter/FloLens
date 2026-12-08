@@ -56,7 +56,7 @@ final class Presenter {
 		if ( ! $c ) {
 			return null;
 		}
-		$city = 'city' === $mode ? (string) $city : '';
+		$city = \UserFlo\Geo\Locator::detailed() ? (string) $city : '';
 		if ( '' !== $city && null !== $lat && null !== $lon ) {
 			return array( 'country' => $country, 'city' => $city, 'name' => self::location( $country, $city ), 'key' => $country . '|' . $city, 'lat' => round( (float) $lat, 1 ), 'lon' => round( (float) $lon, 1 ) );
 		}

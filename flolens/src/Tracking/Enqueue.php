@@ -56,7 +56,7 @@ final class Enqueue {
 			'cm'  => Settings::get( 'consent_mode' ),
 			'cc'  => Settings::get( 'consent_cookie' ),
 			'gpc' => (bool) Settings::get( 'respect_gpc' ),
-			'sc'  => array_map( 'intval', array_filter( explode( ',', (string) Settings::get( 'scroll_thresholds' ) ) ) ),
+			'sc'  => array( 25, 50, 75, 100 ), // Scroll-depth steps. FloLens Pro lets you choose them (`userflo_tracker_config`).
 			'dl'  => (string) Settings::get( 'download_extensions' ),
 			'ck'  => (bool) Settings::get( 'track_clicks' ),
 			'is'  => (string) Settings::get( 'include_selectors' ),

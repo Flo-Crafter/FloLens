@@ -308,17 +308,14 @@ final class SetupWizard {
 		// 6. Features.
 		self::step_open( 'features', __( 'Features', 'flolens' ), __( 'Switch on the optional parts you want. Each one lists its cost.', 'flolens' ) );
 		echo '<div class="uf-wz-card"><h3>' . esc_html__( 'Geolocation', 'flolens' ) . '</h3>';
-		self::help( __( 'Shows roughly where visitors are from (country, optionally city) and enables the Map. Uses a free database file stored on your server, never an outside lookup service.', 'flolens' ), __( 'To see which countries or cities your audience is in. Country is the lower-risk choice for privacy.', 'flolens' ), __( 'Country: a download of a few megabytes. City: a much larger file (over 100 MB, roughly). Both download once in the background, then update monthly; lookups take well under a millisecond. Needs outbound HTTPS to download.db-ip.com.', 'flolens' ) );
+		self::help( __( 'Shows roughly where visitors are from (country) and enables the Map. Uses a free database file stored on your server, never an outside lookup service.', 'flolens' ), __( 'To see which countries or cities your audience is in. Country is the lower-risk choice for privacy.', 'flolens' ), __( 'Country: a download of a few megabytes. City: a much larger file (over 100 MB, roughly). Both download once in the background, then update monthly; lookups take well under a millisecond. Needs outbound HTTPS to download.db-ip.com.', 'flolens' ) );
 		$g = __( 'Geolocation', 'flolens' );
 		$geo_opts = array(
 				'off'     => array( 'label' => __( 'Off', 'flolens' ), 'desc' => __( 'No locations are recorded.', 'flolens' ), 'group' => $g ),
 				'country' => array( 'label' => __( 'Country', 'flolens' ), 'desc' => __( 'Small download, lowest privacy impact.', 'flolens' ), 'group' => $g ),
-				'city'    => array( 'label' => __( 'Country and city', 'flolens' ), 'desc' => __( 'Large download, more precise (approximate) locations.', 'flolens' ), 'group' => $g ),
 			);
-		if ( ! Edition::can( 'map_city' ) ) {
-			unset( $geo_opts['city'] ); // City level is part of FloLens Pro.
-		}
-		self::radios( 'geo_mode', $geo_opts, 'city' === $S['geo_mode'] && ! isset( $geo_opts['city'] ) ? 'country' : $S['geo_mode'] );
+		$geo_opts = (array) apply_filters( 'userflo_wizard_geo_options', $geo_opts, $g ); // FloLens Pro adds the city level.
+		self::radios( 'geo_mode', $geo_opts, ! isset( $geo_opts[ $S['geo_mode'] ] ) ? 'country' : $S['geo_mode'] );
 		echo '<p class="description">' . esc_html__( 'Uses the free DB-IP Lite database. To use your own MaxMind or other .mmdb file, choose it later under Settings → Geolocation.', 'flolens' ) . '</p></div>';
 		if ( Edition::can( 'heatmaps' ) ) {
 		echo '<div class="uf-wz-card"><h3>' . esc_html__( 'Heatmaps', 'flolens' ) . '</h3>';

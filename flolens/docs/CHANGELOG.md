@@ -2,6 +2,12 @@
 
 All notable changes to UserFlo. Format: [Keep a Changelog](https://keepachangelog.com), versions follow SemVer (pre-releases as `-beta.N`).
 
+## [0.47.1] - 2026-12-08 (FloLens Pro 0.41.1, FloLens Studio 0.6.0)
+### Changed
+- **City-level geolocation and choosing the scroll-depth steps are Pro only, and their code now lives only in FloLens Pro.** The free plugin keeps the country lookup (country database only) and the standard scroll steps (25, 50, 75, 100 %). It offers the filters `userflo_geo_modes`, `userflo_geo_database_kind`, `userflo_geo_mode_options`, `userflo_geo_mode_description` and `userflo_wizard_geo_options` for Pro. A guard test (`LiteBoundaryTest`) fails if city or scroll-step code returns to the free plugin.
+- Pro: the scroll-depth steps are set under Settings -> Advanced tracking; steps saved by an earlier version are used until then. A saved city setting is kept without Pro and works again with it.
+- Source-code links point to github.com/Flo-Crafter/FloLens; Tested up to WordPress 7.2. Pro requires FloLens 0.47.1.
+
 ## [0.47.0] - 2026-11-27 (FloLens Pro 0.41.0, FloLens Studio 0.6.0)
 ### Changed
 - **Renamed: UserFlo is now FloLens** (Pro: FloLens Pro, Studio: FloLens Studio, Demo Data: FloLens Demo Data). Full name of the free plugin: *FloLens – Visitor Journeys & Analytics*.

@@ -33,9 +33,6 @@ final class SplitNotice {
 		if ( ! empty( $i ) && ! Edition::can( 'integrations' ) ) {
 			$out[] = __( 'GA4, Clarity or PostHog integrations', 'flolens' );
 		}
-		if ( ! empty( $s['geo_mode'] ) && 'city' === $s['geo_mode'] && ! Edition::can( 'map_city' ) ) {
-			$out[] = __( 'city-level locations', 'flolens' );
-		}
 		if ( ! empty( $s['include_selectors'] ) && ! Edition::can( 'advanced_tracking' ) ) {
 			$out[] = __( 'custom click selectors (still applied, now read-only)', 'flolens' );
 		}

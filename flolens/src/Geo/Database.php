@@ -30,7 +30,7 @@ final class Database {
 
 	/** Expected file for the chosen precision. */
 	public static function file() {
-		return self::dir() . ( 'city' === \UserFlo\Geo\Locator::mode() ? 'dbip-city-lite.mmdb' : 'dbip-country-lite.mmdb' );
+		return self::dir() . 'dbip-' . \UserFlo\Geo\Locator::database_kind() . '-lite.mmdb';
 	}
 
 	public static function status() {
@@ -52,14 +52,14 @@ final class Database {
 		}
 		update_option( self::OPTION, array_merge( (array) get_option( self::OPTION, array() ), array( 'error' => '' ) ), false );
 		$state = 'queued';
-		if ( 'city' !== \UserFlo\Geo\Locator::mode() ) {
+		if ( 'country' === \UserFlo\Geo\Locator::database_kind() ) {
 			// The country file is small: download it now so the result (and any error) is shown straight away instead of depending on WP-Cron.
 			if ( function_exists( 'set_time_limit' ) ) {
 				set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- One explicit, admin-started download.
 			}
 			$state = self::run( 'force' ) ? 'done' : 'failed';
 		} else {
-			// The city database is large: run it in the background.
+			// A larger database (from an add-on): run it in the background.
 			wp_schedule_single_event( time() + 5, self::CRON, array( 'force' ) );
 			spawn_cron();
 		}
@@ -72,7 +72,7 @@ final class Database {
 		if ( 'dbip' !== Settings::get( 'geo_source' ) || 'off' === \UserFlo\Geo\Locator::mode() ) {
 			return false;
 		}
-		$kind = 'city' === \UserFlo\Geo\Locator::mode() ? 'city' : 'country';
+		$kind = \UserFlo\Geo\Locator::database_kind();
 		$name = 'dbip-' . $kind . '-lite.mmdb';
 		$rec  = (array) get_option( self::OPTION, array() );
 		$cur  = gmdate( 'Y-m' );

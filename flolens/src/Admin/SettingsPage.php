@@ -56,13 +56,6 @@ final class SettingsPage {
 		echo '<p class="description">' . esc_html__( 'Tip: leave empty while testing so your own admin visits are recorded.', 'flolens' ) . '</p></td></tr>';
 		printf( '<tr><th scope="row"><label for="uf-paths">%s</label></th><td><textarea id="uf-paths" name="%s" rows="4" cols="40" class="code">%s</textarea><p class="description">%s</p></td></tr>', esc_html__( 'Excluded paths', 'flolens' ), esc_attr( self::name( 'exclude_paths' ) ), esc_textarea( Settings::get( 'exclude_paths' ) ), esc_html__( 'One path prefix per line, e.g. /cart', 'flolens' ) );
 		printf( '<tr><th scope="row"><label for="uf-inact">%s</label></th><td><input id="uf-inact" type="number" min="5" max="240" name="%s" value="%d"> %s</td></tr>', esc_html__( 'Session inactivity timeout', 'flolens' ), esc_attr( self::name( 'inactivity_minutes' ) ), (int) Settings::get( 'inactivity_minutes' ), esc_html__( 'minutes', 'flolens' ) );
-		// Choosing the scroll-depth steps is Pro. Lite records them at the saved steps (25, 50, 75 and 100 %) without a control; a value
-		// someone set earlier is shown read-only because it is still applied.
-		if ( \UserFlo\Edition::can( 'advanced_tracking' ) ) {
-			printf( '<tr><th scope="row"><label for="uf-scroll">%s</label></th><td><input id="uf-scroll" type="text" name="%s" value="%s" class="regular-text"><p class="description">%s</p></td></tr>', esc_html__( 'Scroll depth thresholds (%)', 'flolens' ), esc_attr( self::name( 'scroll_thresholds' ) ), esc_attr( Settings::get( 'scroll_thresholds' ) ), esc_html__( 'Comma separated, 1–100.', 'flolens' ) );
-		} elseif ( (string) Settings::get( 'scroll_thresholds' ) !== (string) Settings::defaults()['scroll_thresholds'] ) {
-			printf( '<tr><th scope="row"><label for="uf-scroll">%s</label></th><td><input id="uf-scroll" type="text" value="%s" class="regular-text" readonly><p class="description">%s</p></td></tr>', esc_html__( 'Scroll depth thresholds (%)', 'flolens' ), esc_attr( Settings::get( 'scroll_thresholds' ) ), esc_html__( 'Saved before the free and Pro plugins were separated and still applied. Changing the steps is part of FloLens Pro.', 'flolens' ) );
-		}
 		printf( '<tr><th scope="row"><label for="uf-dl">%s</label></th><td><input id="uf-dl" type="text" name="%s" value="%s" class="large-text"></td></tr>', esc_html__( 'Download file extensions', 'flolens' ), esc_attr( self::name( 'download_extensions' ) ), esc_attr( Settings::get( 'download_extensions' ) ) );
 		$is = (string) Settings::get( 'include_selectors' );
 		if ( ! \UserFlo\Edition::can( 'advanced_tracking' ) ) {
@@ -199,16 +192,15 @@ final class SettingsPage {
 		echo '<table class="form-table" role="presentation">';
 		$gm = Settings::get( 'geo_mode' );
 		echo '<tr><th scope="row"><label for="uf-geo">' . esc_html__( 'Visitor location', 'flolens' ) . '</label></th><td><select id="uf-geo" name="' . esc_attr( self::name( 'geo_mode' ) ) . '">';
-		$modes = array( 'off' => __( 'Off', 'flolens' ), 'country' => __( 'Country only', 'flolens' ) );
-		if ( \UserFlo\Edition::can( 'map_city' ) || 'city' === $gm ) {
-			$modes['city'] = __( 'Country and city', 'flolens' ) . ( \UserFlo\Edition::can( 'map_city' ) ? '' : ' — ' . __( 'FloLens Pro', 'flolens' ) );
+		$modes = (array) apply_filters( 'userflo_geo_mode_options', array( 'off' => __( 'Off', 'flolens' ), 'country' => __( 'Country only', 'flolens' ) ) );
+		if ( ! isset( $modes[ $gm ] ) ) {
+			$modes[ $gm ] = __( 'Provided by an add-on that is not active (kept as it is)', 'flolens' ); // Never switched off silently.
 		}
 		foreach ( $modes as $k => $l ) {
-			printf( '<option value="%s"%s%s>%s</option>', esc_attr( $k ), selected( $gm, $k, false ), '', esc_html( $l ) );
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $k ), selected( $gm, $k, false ), esc_html( $l ) );
 		}
-		echo '</select><p class="description">' . ( \UserFlo\Edition::can( 'map_city' ) || 'city' === $gm
-			? esc_html__( 'Looks up the visitor\'s IP address once per session in a local database and stores only the result (country, optional city and approximate coordinates). The IP itself is not stored unless you allow that above. Location data is personal data in many laws: mention it in your privacy notice; country-only is the lower-risk option.', 'flolens' )
-			: esc_html__( 'Looks up the visitor\'s IP address once per session in a local database and stores only the result (the country). The IP itself is not stored unless you allow that above. Location data is personal data in many laws: mention it in your privacy notice.', 'flolens' ) ) . '</p></td></tr>';
+		$about = __( 'Looks up the visitor\'s IP address once per session in a local database and stores only the result (the country). The IP itself is not stored unless you allow that above. Location data is personal data in many laws: mention it in your privacy notice.', 'flolens' );
+		echo '</select><p class="description">' . esc_html( (string) apply_filters( 'userflo_geo_mode_description', $about, $gm ) ) . '</p></td></tr>';
 		$gs = Settings::get( 'geo_source' );
 		echo '<tr><th scope="row"><label for="uf-geosrc">' . esc_html__( 'Database', 'flolens' ) . '</label></th><td><select id="uf-geosrc" name="' . esc_attr( self::name( 'geo_source' ) ) . '">';
 		foreach ( array( 'dbip' => __( 'DB-IP Lite (free, downloaded automatically)', 'flolens' ), 'custom' => __( 'My own .mmdb file (MaxMind GeoLite2, DB-IP, …)', 'flolens' ) ) as $k => $l ) {
@@ -235,7 +227,7 @@ final class SettingsPage {
 		} elseif ( 'failed' === $uf_geo ) {
 			echo '<p class="uf-err">' . esc_html__( 'The download did not work. The reason is shown above.', 'flolens' ) . '</p>';
 		} elseif ( '' !== $uf_geo ) {
-			echo '<p>' . esc_html__( 'Download queued: it runs in the background (the city database is large, up to several minutes).', 'flolens' ) . '</p>';
+			echo '<p>' . esc_html__( 'Download queued: it runs in the background (a large database can take several minutes).', 'flolens' ) . '</p>';
 		}
 		echo '<p class="description">' . wp_kses_post( __( 'Free data by <a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP.com</a> (CC BY 4.0). Downloads need outbound HTTPS to download.db-ip.com.', 'flolens' ) ) . '</p>';
 		echo '</td></tr>';

@@ -7,14 +7,29 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * IP address -> location using an MMDB database (DB-IP "lite" downloaded by FloLens, or any MaxMind-format file).
- * The IP address is only used in memory for the lookup; only the result (country, optional city and coordinates) is stored.
+ * The IP address is only used in memory for the lookup; only the result (the country; an add-on can add more) is stored.
  */
 final class Locator {
 
-	/** Effective location mode: off or country. City level is added by FloLens Pro (`userflo_geo_mode`); stored city data is kept for it. */
+	/** Location modes FloLens itself offers. An add-on can offer more through the `userflo_geo_modes` filter. */
+	public static function modes() {
+		return array_values( array_unique( array_map( 'strval', (array) apply_filters( 'userflo_geo_modes', array( 'off', 'country' ) ) ) ) );
+	}
+
+	/** Effective location mode: off or country, unless an add-on provides another one (`userflo_geo_mode`). */
 	public static function mode() {
 		$m = (string) Settings::get( 'geo_mode' );
-		return (string) apply_filters( 'userflo_geo_mode', 'city' === $m ? 'country' : $m, $m );
+		return (string) apply_filters( 'userflo_geo_mode', in_array( $m, array( 'off', 'country' ), true ) ? $m : 'country', $m );
+	}
+
+	/** Which downloadable database the current mode needs. FloLens uses the country database; an add-on can name another (`userflo_geo_database_kind`). */
+	public static function database_kind() {
+		return sanitize_key( (string) apply_filters( 'userflo_geo_database_kind', 'country', self::mode() ) );
+	}
+
+	/** True when the mode asks for more than the country (an add-on mode). */
+	public static function detailed() {
+		return ! in_array( self::mode(), array( 'off', 'country' ), true );
 	}
 
 	private static $reader = null;
@@ -54,7 +69,7 @@ final class Locator {
 	}
 
 	/**
-	 * @return array|null array( country (ISO2), city, lat, lon ); city/lat/lon are empty in country mode.
+	 * @return array|null array( country (ISO2), city, lat, lon ); the other fields are empty unless an add-on fills them.
 	 */
 	public static function lookup( $ip ) {
 		if ( '' === (string) $ip || ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
@@ -69,10 +84,10 @@ final class Locator {
 		} catch ( \Throwable $e ) {
 			return null;
 		}
-		return self::normalise( $rec, 'city' === self::mode() );
+		return self::normalise( $rec, self::detailed() );
 	}
 
-	/** Accepts MaxMind/DB-IP city or country records and the flat "ip-location-db" layout. */
+	/** Accepts MaxMind/DB-IP country records and the flat "ip-location-db" layout. */
 	public static function normalise( $rec, $with_city ) {
 		if ( ! is_array( $rec ) ) {
 			return null;
@@ -90,7 +105,7 @@ final class Locator {
 			return null;
 		}
 		$out = array( 'country' => $cc, 'city' => '', 'lat' => null, 'lon' => null );
-		/** FloLens Pro reads the city and its coordinates from the record when the mode is city. */
+		/** An add-on can read more from the record when its mode is on. */
 		return apply_filters( 'userflo_geo_record', $out, $rec, (bool) $with_city );
 	}
 }
