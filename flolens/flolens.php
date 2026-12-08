@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       FloLens – Visitor Journeys & Analytics
- * Plugin URI:        https://flocrafter.com/
+ * Plugin URI:        https://flocrafter.com/flolens/
  * Description:       Visitor tracking and analytics that stay on your own site: visitor profiles, session history, page views and journeys. Privacy-first, no external service.
  * Version:           0.47.2
  * Requires at least: 6.0
