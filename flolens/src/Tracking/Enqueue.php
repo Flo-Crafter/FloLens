@@ -59,7 +59,6 @@ final class Enqueue {
 			'sc'  => array( 25, 50, 75, 100 ), // Scroll-depth steps. FloLens Pro lets you choose them (`userflo_tracker_config`).
 			'dl'  => (string) Settings::get( 'download_extensions' ),
 			'ck'  => (bool) Settings::get( 'track_clicks' ),
-			'is'  => (string) Settings::get( 'include_selectors' ),
 			'xs'  => self::exclude_selectors( $path ),
 			// Query parameters kept in recorded URLs (everything else is dropped; utm_* is always kept).
 			'qp'  => array_values( (array) apply_filters( 'userflo_query_params', array( 'p', 'page_id', 'cat', 'tag', 'post_type', 'product', 'paged' ) ) ),

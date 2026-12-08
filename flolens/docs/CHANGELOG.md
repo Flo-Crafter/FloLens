@@ -2,6 +2,10 @@
 
 All notable changes to UserFlo. Format: [Keep a Changelog](https://keepachangelog.com), versions follow SemVer (pre-releases as `-beta.N`).
 
+## [0.47.2] - 2026-12-08 (FloLens Pro 0.41.2, FloLens Studio 0.6.0)
+### Changed
+- **"Also track clicks on (CSS selectors)" is Pro only, and its code now lives only in FloLens Pro** (Settings -> Advanced tracking). The free plugin keeps click tracking and "never track inside" selectors. A value saved by an earlier version is used by Pro. Pro requires FloLens 0.47.2.
+
 ## [0.47.1] - 2026-12-08 (FloLens Pro 0.41.1, FloLens Studio 0.6.0)
 ### Changed
 - **City-level geolocation and choosing the scroll-depth steps are Pro only, and their code now lives only in FloLens Pro.** The free plugin keeps the country lookup (country database only) and the standard scroll steps (25, 50, 75, 100 %). It offers the filters `userflo_geo_modes`, `userflo_geo_database_kind`, `userflo_geo_mode_options`, `userflo_geo_mode_description` and `userflo_wizard_geo_options` for Pro. A guard test (`LiteBoundaryTest`) fails if city or scroll-step code returns to the free plugin.

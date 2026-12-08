@@ -3,7 +3,7 @@
  * Plugin Name:       FloLens – Visitor Journeys & Analytics
  * Plugin URI:        https://flocrafter.com/
  * Description:       Visitor tracking and analytics that stay on your own site: visitor profiles, session history, page views and journeys. Privacy-first, no external service.
- * Version:           0.47.1
+ * Version:           0.47.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            FloCrafter
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'USERFLO_VERSION', '0.47.1' );
+define( 'USERFLO_VERSION', '0.47.2' );
 define( 'USERFLO_DB_VERSION', 20 );
 define( 'USERFLO_FILE', __FILE__ );
 define( 'USERFLO_DIR', plugin_dir_path( __FILE__ ) );

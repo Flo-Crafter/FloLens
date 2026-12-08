@@ -40,7 +40,6 @@ final class Settings {
 			'history_bar'          => true, // The History menu in the WordPress toolbar for administrators (needs the Live module).
 			'inactivity_minutes'   => 30,
 			'track_clicks'         => true,
-			'include_selectors'    => '',
 			'exclude_selectors'    => '',
 			'download_extensions'  => 'pdf,zip,doc,docx,xls,xlsx,ppt,pptx,csv,mp3,mp4,dmg,exe',
 			'retention_days'       => 180,
@@ -127,13 +126,7 @@ final class Settings {
 		$out['exclude_paths'] = implode( "\n", array_slice( $lines, 0, 50 ) );
 
 		$stored = (array) get_option( self::OPTION, array() );
-		foreach ( array( 'include_selectors', 'exclude_selectors' ) as $k ) {
-			$out[ $k ] = self::selectors( isset( $input[ $k ] ) ? (string) $input[ $k ] : '' );
-		}
-		if ( ! \UserFlo\Edition::can( 'advanced_tracking' ) ) {
-			// Include selectors are edited in Pro. Without it the saved value is kept exactly as it was (never lost by saving Lite's form).
-			$out['include_selectors'] = isset( $stored['include_selectors'] ) ? self::selectors( (string) $stored['include_selectors'] ) : '';
-		}
+		$out['exclude_selectors'] = self::selectors( isset( $input['exclude_selectors'] ) ? (string) $input['exclude_selectors'] : '' );
 
 		$out['consent_mode']   = self::choice( $input, 'consent_mode', array( 'none', 'cookie', 'js', 'complianz', 'cookieyes', 'cookiebot', 'borlabs' ), $d['consent_mode'] );
 		$out['consent_cookie'] = isset( $input['consent_cookie'] ) ? preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $input['consent_cookie'] ) : '';

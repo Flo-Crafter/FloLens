@@ -4,7 +4,7 @@ Tags: analytics, visitor tracking, user journey, sessions, privacy
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.47.1
+Stable tag: 0.47.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ The admin screens (`assets/admin/app.js`) and the front-end tracker (`assets/js/
 * The national flags (`assets/flags/flags.svg`) are from country-flag-icons by catamphetamine (MIT, licence in `assets/flags/LICENSE.txt`).
 
 == Changelog ==
+
+= 0.47.2 =
+* Changed: adding your own CSS selectors to track extra clicks is now part of FloLens Pro, and its code is no longer in this plugin. The click tracking, the "never track inside" selectors and everything else stay.
 
 = 0.47.1 =
 * Changed: city-level geolocation and choosing the scroll-depth steps are now part of FloLens Pro and their code is no longer in this plugin. FloLens records the country and the standard scroll steps (25, 50, 75 and 100 %). Nothing stored is deleted; existing city data is kept for Pro.
