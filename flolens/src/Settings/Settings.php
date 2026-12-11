@@ -53,7 +53,7 @@ final class Settings {
 			'geo_auto_update'      => true,
 			'modules'              => \UserFlo\Modules::defaults(),
 			'tracking_mode'        => 'standard', // standard (two first-party cookies) | cookieless (session-only, no cookies, no returning-visitor recognition).
-			'woo_statuses'         => array( 'processing', 'completed' ), // WooCommerce order statuses that count as sales (changing them is Pro).
+			'woo_statuses'         => array( 'processing', 'completed' ), // WooCommerce order statuses that count as sales (you choose them in Settings).
 			'modules_nav'          => array(), // Sidebar entry per module; a module that is not listed follows whether it is on.
 			'modules_report'       => array(), // Whether reports include a module's data; a module that is not listed is included.
 			'language'             => 'auto', // auto | en_US | es_ES | fr_FR | hu_HU.

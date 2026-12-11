@@ -86,7 +86,7 @@ final class Validator {
 		if ( ! is_string( $v ) || '' === $v || '/' !== $v[0] || '/' === ( $v[1] ?? '' ) ) {
 			return null;
 		}
-		$v = self::text( $v, 500 );
+		$v = str_replace( array( '<', '>' ), '', self::text( $v, 500 ) ); // A path is never markup.
 		return '' === $v ? null : self::filter_query( $v );
 	}
 

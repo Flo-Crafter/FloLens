@@ -2,6 +2,10 @@
 
 All notable changes to UserFlo. Format: [Keep a Changelog](https://keepachangelog.com), versions follow SemVer (pre-releases as `-beta.N`).
 
+## [0.47.3] - 2026-12-11 (FloLens Pro 0.41.3, FloLens Studio 0.6.0)
+### Fixed
+- Plugin review feedback: WooCommerce order statuses selectable in the free plugin; focus-mode script enqueued via `wp_add_inline_script`; `REQUEST_URI` and setup-wizard input sanitised on input; transient keys `userflo_botn_*` / `userflo_rl_*`; literal `permission_callback` on every REST route; form shortcode content filtered; achievement strings use literal gettext; CSV export without backslash escape and a stricter formula check; DB-IP legal links removed from the readme until verified.
+
 ## [0.47.2] - 2026-12-08 (FloLens Pro 0.41.2, FloLens Studio 0.6.0)
 ### Changed
 - **"Also track clicks on (CSS selectors)" is Pro only, and its code now lives only in FloLens Pro** (Settings -> Advanced tracking). The free plugin keeps click tracking and "never track inside" selectors. A value saved by an earlier version is used by Pro. Pro requires FloLens 0.47.2.

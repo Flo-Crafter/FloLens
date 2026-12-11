@@ -19,8 +19,8 @@ final class GeoRoutes {
 			'from' => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 			'to'   => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 		);
-		register_rest_route( Routes::NS, '/geo/summary', $base + array( 'callback' => array( __CLASS__, 'summary' ), 'args' => $range ) );
-		register_rest_route( Routes::NS, '/geo/details', $base + array(
+		register_rest_route( Routes::NS, '/geo/summary', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'summary' ), 'args' => $range ) );
+		register_rest_route( Routes::NS, '/geo/details', $base + array( 'permission_callback' => $base['permission_callback'],
 			'callback' => array( __CLASS__, 'details' ),
 			'args'     => $range + array(
 				'level' => array( 'type' => 'string', 'enum' => (array) apply_filters( 'userflo_geo_levels', array( 'continent', 'country' ) ), 'required' => true ),

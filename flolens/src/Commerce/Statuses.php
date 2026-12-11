@@ -3,7 +3,7 @@ namespace UserFlo\Commerce;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Which WooCommerce order statuses count as sales. FloLens counts the default pair; choosing others is part of FloLens Pro. */
+/** Which WooCommerce order statuses count as sales. The owner chooses which statuses count; the default is Processing and Completed. */
 final class Statuses {
 
 	const DEFAULT_COUNTED = array( 'processing', 'completed' );
@@ -20,18 +20,24 @@ final class Statuses {
 		return (array) apply_filters( 'userflo_commerce_statuses', $out );
 	}
 
-	/** @return string[] Statuses that count as sales (FloLens Pro lets the owner choose them through `userflo_commerce_counted`). */
+	/** @return string[] The statuses that count as sales: the owner's choice in Settings, or Processing and Completed. */
 	public static function counted() {
-		$list = (array) apply_filters( 'userflo_commerce_counted', self::DEFAULT_COUNTED );
-		return $list ? array_values( array_map( 'strval', $list ) ) : self::DEFAULT_COUNTED;
+		$saved = \UserFlo\Settings\Settings::get( 'woo_statuses' );
+		$list  = is_array( $saved ) ? array_values( array_filter( array_map( 'sanitize_key', $saved ) ) ) : array();
+		$list  = $list ? $list : self::DEFAULT_COUNTED;
+		return array_values( array_map( 'strval', (array) apply_filters( 'userflo_commerce_counted', $list ) ) );
 	}
 
 	/**
-	 * Settings sanitiser. The saved choice is kept as it was; FloLens Pro changes it through `userflo_woo_statuses_sanitize`. A form that
-	 * does not post the field (another tab, the wizard) leaves it unchanged.
+	 * Settings sanitiser. A form that does not post the field (another tab, the wizard) leaves the saved choice unchanged; an empty
+	 * selection falls back to the default pair; unknown statuses are dropped.
 	 */
 	public static function sanitize( array $input, array $stored ) {
 		$keep = isset( $stored['woo_statuses'] ) && is_array( $stored['woo_statuses'] ) ? array_values( $stored['woo_statuses'] ) : self::DEFAULT_COUNTED;
-		return (array) apply_filters( 'userflo_woo_statuses_sanitize', $keep, $input, $stored );
+		if ( ! isset( $input['woo_statuses'] ) || ! is_array( $input['woo_statuses'] ) ) {
+			return $keep;
+		}
+		$picked = array_values( array_intersect( array_map( 'sanitize_key', $input['woo_statuses'] ), array_keys( self::all() ) ) );
+		return $picked ? $picked : self::DEFAULT_COUNTED;
 	}
 }

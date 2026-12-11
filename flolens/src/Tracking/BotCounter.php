@@ -30,7 +30,7 @@ final class BotCounter {
 			return;
 		}
 		$ua   = isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 300 ) : '';
-		$path = Validator::path( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Validated here.
+		$path = Validator::path( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' );
 		if ( null === $path ) {
 			return;
 		}
@@ -49,7 +49,7 @@ final class BotCounter {
 		$bot = substr( $hit['bot'], 0, 40 );
 		$q   = strpos( $path, '?' );
 		$url = substr( false === $q ? $path : substr( $path, 0, $q ), 0, 500 ); // The page, not its query.
-		$key = 'uf_botn_' . md5( $day . $bot );
+		$key = 'userflo_botn_' . md5( $day . $bot );
 		$n   = get_transient( $key );
 		if ( false === $n ) {
 			$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t} WHERE day = %s AND bot = %s", $day, $bot ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables: names are internal constants, values are prepared.

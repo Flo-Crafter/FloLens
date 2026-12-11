@@ -18,10 +18,20 @@ final class FormShortcode {
 		add_shortcode( self::TAG, array( __CLASS__, 'render' ) );
 	}
 
+	/** What may sit inside the wrapper: everything a post may hold, plus the elements a hand-written form needs. */
+	private static function allowed_html() {
+		$common = array( 'id' => true, 'class' => true, 'name' => true, 'value' => true, 'type' => true, 'for' => true, 'title' => true, 'placeholder' => true, 'required' => true, 'disabled' => true, 'checked' => true, 'selected' => true, 'readonly' => true, 'multiple' => true, 'rows' => true, 'cols' => true, 'min' => true, 'max' => true, 'step' => true, 'maxlength' => true, 'pattern' => true, 'autocomplete' => true, 'action' => true, 'method' => true, 'enctype' => true, 'target' => true, 'novalidate' => true, 'role' => true, 'tabindex' => true, 'style' => true, 'aria-label' => true, 'aria-describedby' => true, 'aria-required' => true );
+		$tags   = wp_kses_allowed_html( 'post' );
+		foreach ( array( 'form', 'input', 'select', 'option', 'optgroup', 'textarea', 'button', 'label', 'fieldset', 'legend', 'datalist', 'output' ) as $t ) {
+			$tags[ $t ] = isset( $tags[ $t ] ) ? array_merge( (array) $tags[ $t ], $common ) : $common;
+		}
+		return $tags;
+	}
+
 	public static function render( $atts, $content = '' ) {
 		$a    = shortcode_atts( array( 'name' => '' ), (array) $atts, self::TAG );
 		$name = \UserFlo\Core\Text::substr( trim( sanitize_text_field( (string) $a['name'] ) ), 80 );
-		$inner = do_shortcode( (string) $content );
+		$inner = do_shortcode( wp_kses( (string) $content, self::allowed_html() ) ); // The authored content is filtered; nested shortcodes render their own output.
 		if ( '' === $name ) {
 			return $inner; // Nothing to name: render the form untouched.
 		}

@@ -50,10 +50,10 @@ final class Routes {
 			'to'   => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 		);
 
-		register_rest_route( self::NS, '/stats/overview', $base + array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'overview' ), 'args' => $range + array( 'compare' => array( 'type' => 'string', 'enum' => self::COMPARE, 'default' => 'previous' ) ) ) );
+		register_rest_route( self::NS, '/stats/overview', $base + array( 'permission_callback' => $base['permission_callback'], 'methods' => 'GET', 'callback' => array( __CLASS__, 'overview' ), 'args' => $range + array( 'compare' => array( 'type' => 'string', 'enum' => self::COMPARE, 'default' => 'previous' ) ) ) );
 		$ymd = array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' );
 		$txt = static function ( $max ) { return array( 'type' => 'string', 'default' => '', 'maxLength' => $max ); };
-		register_rest_route( self::NS, '/visitors', $base + array(
+		register_rest_route( self::NS, '/visitors', $base + array( 'permission_callback' => $base['permission_callback'],
 			'methods'  => 'GET',
 			'callback' => array( __CLASS__, 'visitors' ),
 			'args'     => (array) apply_filters( 'userflo_visitors_rest_args', $page + array(
@@ -63,10 +63,10 @@ final class Routes {
 				'order'   => array( 'type' => 'string', 'default' => 'desc', 'enum' => array( 'asc', 'desc' ) ),
 			) ),
 		) );
-		register_rest_route( self::NS, '/visitors/(?P<id>\d+)', $base + array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'visitor' ), 'args' => $id ) );
-		register_rest_route( self::NS, '/visitors/(?P<id>\d+)', $base + array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'delete_visitor' ), 'args' => $id ) );
-		register_rest_route( self::NS, '/visitors/(?P<id>\d+)/sessions', $base + array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'visitor_sessions' ), 'args' => $id + $page ) );
-		register_rest_route( self::NS, '/sessions/(?P<id>\d+)', $base + array(
+		register_rest_route( self::NS, '/visitors/(?P<id>\d+)', $base + array( 'permission_callback' => $base['permission_callback'], 'methods' => 'GET', 'callback' => array( __CLASS__, 'visitor' ), 'args' => $id ) );
+		register_rest_route( self::NS, '/visitors/(?P<id>\d+)', $base + array( 'permission_callback' => $base['permission_callback'], 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'delete_visitor' ), 'args' => $id ) );
+		register_rest_route( self::NS, '/visitors/(?P<id>\d+)/sessions', $base + array( 'permission_callback' => $base['permission_callback'], 'methods' => 'GET', 'callback' => array( __CLASS__, 'visitor_sessions' ), 'args' => $id + $page ) );
+		register_rest_route( self::NS, '/sessions/(?P<id>\d+)', $base + array( 'permission_callback' => $base['permission_callback'],
 			'methods'  => 'GET',
 			'callback' => array( __CLASS__, 'session' ),
 			'args'     => $id + array(

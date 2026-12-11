@@ -14,7 +14,7 @@ final class LiveRoutes {
 	public static function register() {
 		$base = array( 'permission_callback' => array( Routes::class, 'can_view' ), 'methods' => 'GET' );
 		if ( Modules::on( 'live' ) ) {
-		register_rest_route( Routes::NS, '/live', $base + array(
+		register_rest_route( Routes::NS, '/live', $base + array( 'permission_callback' => $base['permission_callback'],
 			'callback' => array( __CLASS__, 'live' ),
 			'args'     => array(
 				'pv' => array( 'type' => 'integer', 'default' => 0, 'minimum' => 0 ),
@@ -23,7 +23,7 @@ final class LiveRoutes {
 		) );
 		}
 		if ( Modules::on( 'live' ) ) {
-			register_rest_route( Routes::NS, '/history', $base + array(
+			register_rest_route( Routes::NS, '/history', $base + array( 'permission_callback' => $base['permission_callback'],
 				'callback' => array( __CLASS__, 'history' ),
 				'args'     => array(
 					'scope' => array( 'type' => 'string', 'enum' => array( 'all', 'page' ), 'default' => 'all' ),
@@ -40,11 +40,11 @@ final class LiveRoutes {
 			'from' => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 			'to'   => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 		);
-		register_rest_route( Routes::NS, '/pages', $base + array(
+		register_rest_route( Routes::NS, '/pages', $base + array( 'permission_callback' => $base['permission_callback'],
 			'callback' => array( __CLASS__, 'pages' ),
 			'args'     => $range + array( 'search' => array( 'type' => 'string', 'default' => '', 'maxLength' => 100 ), 'bots' => array( 'type' => 'boolean', 'default' => false ) ),
 		) );
-		register_rest_route( Routes::NS, '/pages/visits', $base + array(
+		register_rest_route( Routes::NS, '/pages/visits', $base + array( 'permission_callback' => $base['permission_callback'],
 			'callback' => array( __CLASS__, 'visits' ),
 			'args'     => $range + array(
 				'url'      => array( 'type' => 'string', 'required' => true, 'maxLength' => 500 ),

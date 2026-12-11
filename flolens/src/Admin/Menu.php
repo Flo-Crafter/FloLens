@@ -153,7 +153,9 @@ final class Menu {
 	public static function focus_early() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( $screen && false !== strpos( (string) $screen->id, 'userflo' ) ) {
-			echo "<script>try{if(localStorage.getItem('userflo_focus')==='1'){document.documentElement.classList.add('uf-focus');}}catch(e){}</script>\n";
+			wp_register_script( 'userflo-focus-early', false, array(), USERFLO_VERSION, false );
+			wp_enqueue_script( 'userflo-focus-early' );
+			wp_add_inline_script( 'userflo-focus-early', "try{if(localStorage.getItem('userflo_focus')==='1'){document.documentElement.classList.add('uf-focus');}}catch(e){}" );
 		}
 	}
 

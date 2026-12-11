@@ -43,7 +43,7 @@ final class Edition {
 			'advanced_tracking' => false, // Selector rules, labels, mailto/tel context, event properties, diagnostics.
 			'gtm'               => false, // Google Tag Manager dataLayer bridge.
 			'journey_analysis'  => false, // Journey analytics beyond the basic lists: flow diagram, exploring by selection, filters, comparison, full lists.
-			'commerce_attribution' => false, // WooCommerce: sales by campaign, add-to-cart numbers, choosing which statuses count.
+			'commerce_attribution' => false, // WooCommerce: sales by campaign and add-to-cart numbers (Pro screens).
 			'goals_advanced'    => false, // Goals: unlimited goals, a value per goal, funnels and segmentation.
 			'campaigns_detail'  => false, // Campaign report: combined source / medium / campaign views and comparison with the previous period.
 			'journey_visual'    => false, // Visual journey of one session: connected flow, identity-change card, session navigation.

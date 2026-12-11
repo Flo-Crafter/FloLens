@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 final class RateLimiter {
 
 	private static function k( $key ) {
-		return 'uf_rl_' . md5( $key );
+		return 'userflo_rl_' . md5( $key );
 	}
 
 	/** Current count in the window without incrementing. */
@@ -30,7 +30,7 @@ final class RateLimiter {
 
 	/** @return bool True when the request is allowed. */
 	public static function allow( $key, $limit, $window = 60 ) {
-		$key = 'uf_rl_' . md5( $key );
+		$key = 'userflo_rl_' . md5( $key );
 		if ( wp_using_ext_object_cache() ) {
 			wp_cache_add( $key, 0, 'userflo', $window );
 			$n = wp_cache_incr( $key, 1, 'userflo' );

@@ -19,13 +19,13 @@ final class Routes {
 
 	public static function routes() {
 		$base = array( 'permission_callback' => array( __CLASS__, 'can' ) );
-		register_rest_route( Api::NS, '/help/guides', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'guides' ) ) + $base );
-		register_rest_route( Api::NS, '/help/guides/(?P<slug>[a-z0-9-]{2,40})', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'guide' ), 'args' => array( 'slug' => array( 'type' => 'string', 'pattern' => '^[a-z0-9-]{2,40}$' ) ) ) + $base );
+		register_rest_route( Api::NS, '/help/guides', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'guides' ), 'permission_callback' => $base['permission_callback'] ) + $base );
+		register_rest_route( Api::NS, '/help/guides/(?P<slug>[a-z0-9-]{2,40})', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'guide' ), 'args' => array( 'slug' => array( 'type' => 'string', 'pattern' => '^[a-z0-9-]{2,40}$' ) ), 'permission_callback' => $base['permission_callback'] ) + $base );
 		register_rest_route( Api::NS, '/help/log', array(
-			array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'log' ) ) + $base,
-			array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'clear_log' ) ) + $base,
+			array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'log' ), 'permission_callback' => $base['permission_callback'] ) + $base,
+			array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'clear_log' ), 'permission_callback' => $base['permission_callback'] ) + $base,
 		) );
-		register_rest_route( Api::NS, '/help/system', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'system' ) ) + $base );
+		register_rest_route( Api::NS, '/help/system', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'system' ), 'permission_callback' => $base['permission_callback'] ) + $base );
 	}
 
 	public static function guides() {

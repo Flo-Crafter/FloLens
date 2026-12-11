@@ -64,13 +64,13 @@ final class Routes {
 		$code = array( 'code' => array( 'type' => 'string', 'pattern' => '^[A-Za-z_]{2,10}$', 'required' => true ) );
 		register_rest_route( Api::NS, '/i18n/(?P<locale>[A-Za-z_]{2,10})', array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'dictionary_route' ), 'permission_callback' => static function () { return current_user_can( \UserFlo\Plugin::cap() ); } ) );
 		register_rest_route( Api::NS, '/translations', array(
-			array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'index' ) ) + $base,
-			array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'create' ), 'args' => array( 'code' => array( 'type' => 'string', 'required' => true ), 'name' => array( 'type' => 'string', 'default' => '' ) ) ) + $base,
+			array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'index' ), 'permission_callback' => $base['permission_callback'] ) + $base,
+			array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'create' ), 'args' => array( 'code' => array( 'type' => 'string', 'required' => true ), 'name' => array( 'type' => 'string', 'default' => '' ) ), 'permission_callback' => $base['permission_callback'] ) + $base,
 		) );
 		register_rest_route( Api::NS, '/translations/(?P<code>[A-Za-z_]{2,10})', array(
-			array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'view' ), 'args' => $code ) + $base,
-			array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'update' ), 'args' => $code ) + $base,
-			array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'remove' ), 'args' => $code ) + $base,
+			array( 'methods' => 'GET', 'callback' => array( __CLASS__, 'view' ), 'args' => $code, 'permission_callback' => $base['permission_callback'] ) + $base,
+			array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'update' ), 'args' => $code, 'permission_callback' => $base['permission_callback'] ) + $base,
+			array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'remove' ), 'args' => $code, 'permission_callback' => $base['permission_callback'] ) + $base,
 		) );
 	}
 

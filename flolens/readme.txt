@@ -4,7 +4,7 @@ Tags: analytics, visitor tracking, user journey, sessions, privacy
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.47.2
+Stable tag: 0.47.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,7 +69,7 @@ The tracker is small and loads asynchronously, collection is a single short requ
 
 FloLens does not call any external service on its own. There are two optional, user-started exceptions:
 
-* **Location database (db-ip.com).** If you switch on geolocation and choose the downloaded database, FloLens downloads the free "IP to Country Lite" file from https://download.db-ip.com/ (the "IP to City Lite" file in FloLens Pro) and refreshes it monthly unless you turn that off. Only the file is requested; no visitor data is sent. Licence: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/); service by DB-IP.com (https://db-ip.com), terms and privacy policy at https://db-ip.com/privacy and https://db-ip.com/tos. You can use your own MaxMind-format file instead.
+* **Location database (db-ip.com).** If you switch on geolocation and choose the downloaded database, FloLens downloads the free "IP to Country Lite" file from https://download.db-ip.com/ (the "IP to City Lite" file in FloLens Pro) and refreshes it monthly unless you turn that off. Only the file is requested; no visitor data is sent. Licence: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/); service by DB-IP.com (https://db-ip.com), terms and privacy policy are linked from the footer of that site. You can use your own MaxMind-format file instead.
 * **Your own site (website audit).** The audit reads your own pages, a few at a time, from your own address, to list the pages and elements on them. It contacts no other server.
 
 == Privacy ==
@@ -91,6 +91,9 @@ The admin screens (`assets/admin/app.js`) and the front-end tracker (`assets/js/
 * The national flags (`assets/flags/flags.svg`) are from country-flag-icons by catamphetamine (MIT, licence in `assets/flags/LICENSE.txt`).
 
 == Changelog ==
+
+= 0.47.3 =
+* Fixed: review feedback. Choosing which WooCommerce order statuses count as sales now works in the free plugin; the focus-mode script is enqueued; the requested path and the setup answers are sanitised on input; internal transient keys use the longer `userflo_` prefix; every REST route declares its permission check; the form shortcode filters its content; achievement names use plain translatable strings; CSV export no longer lets a backslash break out of a cell and also catches formulas behind leading spaces.
 
 = 0.47.2 =
 * Changed: adding your own CSS selectors to track extra clicks is now part of FloLens Pro, and its code is no longer in this plugin. The click tracking, the "never track inside" selectors and everything else stay.

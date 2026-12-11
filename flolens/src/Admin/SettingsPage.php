@@ -166,16 +166,12 @@ final class SettingsPage {
 			echo '</tbody></table>';
 		}
 		if ( \UserFlo\Commerce\Source::active() ) {
-			$pro     = \UserFlo\Edition::can( 'commerce_attribution' );
 			$counted = \UserFlo\Commerce\Statuses::counted();
 			echo '<h3>' . esc_html__( 'WooCommerce sales', 'flolens' ) . '</h3><p class="description">' . esc_html__( 'Orders in these statuses are counted as sales. Revenue is the order total minus refunds, in the order’s own currency. Orders in other statuses are listed separately and never added.', 'flolens' ) . '</p><fieldset><legend class="screen-reader-text">' . esc_html__( 'Order statuses that count as sales', 'flolens' ) . '</legend>';
 			foreach ( \UserFlo\Commerce\Statuses::all() as $k => $label ) {
-				printf( '<label style="display:inline-block;margin:0 16px 6px 0"><input type="checkbox" name="%1$s[woo_statuses][]" value="%2$s" %3$s%4$s> %5$s</label>', esc_attr( Settings::OPTION ), esc_attr( $k ), checked( in_array( $k, $counted, true ), true, false ), $pro ? '' : ' disabled', esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed literals.
+				printf( '<label style="display:inline-block;margin:0 16px 6px 0"><input type="checkbox" name="%1$s[woo_statuses][]" value="%2$s" %3$s%4$s> %5$s</label>', esc_attr( Settings::OPTION ), esc_attr( $k ), checked( in_array( $k, $counted, true ), true, false ), '', esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed literals.
 			}
 			echo '</fieldset>';
-			if ( ! $pro ) {
-				echo '<p class="description">' . esc_html__( 'The free version counts Processing and Completed orders. Choosing other statuses is part of Pro.', 'flolens' ) . '</p>';
-			}
 		}
 	}
 

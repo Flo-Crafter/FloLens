@@ -31,7 +31,7 @@ final class HistoryBar {
 
 	/** The tracked path of the page being looked at ('' when it has none, such as a search or 404 page). */
 	private static function path() {
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Validated by Validator::path().
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path = Validator::path( (string) $uri );
 		return null === $path ? '' : $path;
 	}

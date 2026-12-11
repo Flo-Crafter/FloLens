@@ -111,7 +111,7 @@ final class SetupWizard {
 			$in[ $k ] = ! empty( $p[ $k ] );
 		}
 		if ( isset( $p['retention_days'] ) ) {
-			$in['retention_days'] = $p['retention_days'];
+			$in['retention_days'] = absint( $p['retention_days'] );
 		}
 		if ( isset( $p['brand_logo_id'] ) ) {
 			$in['brand_logo_id'] = absint( $p['brand_logo_id'] );
@@ -138,7 +138,7 @@ final class SetupWizard {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'flolens' ), 403 );
 		}
-		$p   = isset( $_POST['uf'] ) && is_array( $_POST['uf'] ) ? wp_unslash( $_POST['uf'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised in apply().
+		$p   = isset( $_POST['uf'] ) && is_array( $_POST['uf'] ) ? map_deep( wp_unslash( $_POST['uf'] ), 'sanitize_text_field' ) : array();
 		$new = self::apply( $p );
 		update_option( Settings::OPTION, $new );
 		Settings::reset_cache();

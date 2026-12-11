@@ -18,24 +18,24 @@ final class InsightRoutes {
 			'from' => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 			'to'   => array( 'type' => 'string', 'pattern' => '^\d{4}-\d{2}-\d{2}$' ),
 		);
-		register_rest_route( Routes::NS, '/stats/focus', $base + array( 'callback' => array( __CLASS__, 'focus' ), 'args' => $range + array( 'type' => array( 'type' => 'string', 'enum' => array_keys( \UserFlo\Focus\Profiles::types() ) ), 'lang' => array( 'type' => 'string', 'pattern' => '^[A-Za-z_]{2,10}$' ) ) ) );
+		register_rest_route( Routes::NS, '/stats/focus', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'focus' ), 'args' => $range + array( 'type' => array( 'type' => 'string', 'enum' => array_keys( \UserFlo\Focus\Profiles::types() ) ), 'lang' => array( 'type' => 'string', 'pattern' => '^[A-Za-z_]{2,10}$' ) ) ) );
 		if ( Modules::needed( 'statistics' ) ) {
-			register_rest_route( Routes::NS, '/stats/insights', $base + array( 'callback' => array( __CLASS__, 'insights' ), 'args' => $range ) );
+			register_rest_route( Routes::NS, '/stats/insights', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'insights' ), 'args' => $range ) );
 		}
 		if ( Modules::on( 'statistics' ) ) {
-			register_rest_route( Routes::NS, '/stats/bots', $base + array( 'callback' => array( __CLASS__, 'bots' ), 'args' => $range ) );
-			register_rest_route( Routes::NS, '/stats/year', $base + array( 'callback' => array( __CLASS__, 'year' ), 'args' => $range ) );
-			register_rest_route( Routes::NS, '/stats/peaks', $base + array( 'callback' => array( __CLASS__, 'peaks' ), 'args' => $range ) );
-			register_rest_route( Routes::NS, '/stats/campaigns', $base + array( 'callback' => array( __CLASS__, 'campaigns' ), 'args' => $range + (array) apply_filters( 'userflo_campaigns_rest_args', array(
+			register_rest_route( Routes::NS, '/stats/bots', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'bots' ), 'args' => $range ) );
+			register_rest_route( Routes::NS, '/stats/year', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'year' ), 'args' => $range ) );
+			register_rest_route( Routes::NS, '/stats/peaks', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'peaks' ), 'args' => $range ) );
+			register_rest_route( Routes::NS, '/stats/campaigns', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'campaigns' ), 'args' => $range + (array) apply_filters( 'userflo_campaigns_rest_args', array(
 				'group' => array( 'type' => 'string', 'enum' => array_keys( \UserFlo\Database\Reports::campaign_groups() ), 'default' => 'campaign' ),
 			) ) ) );
-			register_rest_route( Routes::NS, '/stats/journeys', $base + array( 'callback' => array( __CLASS__, 'journeys' ), 'args' => (array) apply_filters( 'userflo_journeys_rest_args', $range ) ) );
+			register_rest_route( Routes::NS, '/stats/journeys', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'journeys' ), 'args' => (array) apply_filters( 'userflo_journeys_rest_args', $range ) ) );
 			$date = array( 'type' => 'string', 'required' => true, 'pattern' => '^\d{4}-\d{2}-\d{2}$' );
-			register_rest_route( Routes::NS, '/stats/traffic/calendar', $base + array( 'callback' => array( __CLASS__, 'traffic_calendar' ), 'args' => array( 'from' => $date, 'to' => $date, 'metric' => array( 'type' => 'string', 'default' => 'pageviews', 'enum' => \UserFlo\Insights\Traffic::METRICS ) ) ) );
+			register_rest_route( Routes::NS, '/stats/traffic/calendar', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'traffic_calendar' ), 'args' => array( 'from' => $date, 'to' => $date, 'metric' => array( 'type' => 'string', 'default' => 'pageviews', 'enum' => \UserFlo\Insights\Traffic::METRICS ) ) ) );
 		}
 		if ( Modules::on( 'achievements' ) ) {
-			register_rest_route( Routes::NS, '/achievements', $base + array( 'callback' => array( __CLASS__, 'achievements' ) ) );
-			register_rest_route( Routes::NS, '/achievements/(?P<id>[a-z0-9_]{2,40})', $base + array( 'callback' => array( __CLASS__, 'achievement' ), 'args' => array( 'id' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]{2,40}$' ) ) ) );
+			register_rest_route( Routes::NS, '/achievements', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'achievements' ) ) );
+			register_rest_route( Routes::NS, '/achievements/(?P<id>[a-z0-9_]{2,40})', $base + array( 'permission_callback' => $base['permission_callback'], 'callback' => array( __CLASS__, 'achievement' ), 'args' => array( 'id' => array( 'type' => 'string', 'pattern' => '^[a-z0-9_]{2,40}$' ) ) ) );
 		}
 	}
 

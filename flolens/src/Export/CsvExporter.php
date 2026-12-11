@@ -12,10 +12,14 @@ final class CsvExporter {
 		return Datasets::all();
 	}
 
-	/** Neutralise spreadsheet formula injection (OWASP CSV injection). */
+	/** Neutralise spreadsheet formula injection (OWASP CSV injection), also when the formula hides behind leading spaces or control characters. */
 	public static function cell( $v ) {
 		$v = (string) $v;
-		if ( '' !== $v && in_array( $v[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+		$t = ltrim( $v, " \t\r\n\0\x0B\xC2\xA0" );
+		if ( '' !== $t && in_array( $t[0], array( '=', '+', '-', '@' ), true ) ) {
+			return "'" . $v;
+		}
+		if ( '' !== $v && in_array( $v[0], array( "\t", "\r", "\n" ), true ) ) {
 			return "'" . $v;
 		}
 		return $v;
@@ -23,7 +27,7 @@ final class CsvExporter {
 
 	public static function line( array $values ) {
 		$fh = fopen( 'php://memory', 'w+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- A stream or file FloLens creates itself.
-		fputcsv( $fh, array_map( array( __CLASS__, 'cell' ), array_values( $values ) ) );
+		fputcsv( $fh, array_map( array( __CLASS__, 'cell' ), array_values( $values ) ), ',', '"', '' ); // No backslash escape: a backslash in recorded text must not swallow the closing quote.
 		rewind( $fh );
 		$s = stream_get_contents( $fh );
 		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A stream or file FloLens creates itself.
